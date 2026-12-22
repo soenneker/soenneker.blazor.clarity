@@ -14,9 +14,6 @@ namespace Soenneker.Blazor.Clarity;
 /// <inheritdoc cref="IClarityInterop"/>
 public sealed class ClarityInterop : IClarityInterop
 {
-    private static readonly object _granted = true;
-    private static readonly object _denied = false;
-
     private readonly ILogger<ClarityInterop> _logger;
     private readonly IModuleImportUtil _moduleImportUtil;
 
@@ -64,7 +61,7 @@ public sealed class ClarityInterop : IClarityInterop
         using (source)
         {
             IJSObjectReference module = await _moduleImportUtil.GetContentModuleReference(_modulePath, linked);
-            await module.InvokeVoidAsync("consent", linked, adStorage ? _granted : _denied, analyticsStorage ? _granted : _denied);
+            await module.InvokeVoidAsync("consent", linked, adStorage, analyticsStorage);
         }
     }
 
